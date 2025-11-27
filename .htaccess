@@ -1,0 +1,15 @@
+RewriteEngine On
+
+# Prevent direct access to folders
+Options -Indexes
+
+# Remove .php extension
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# Security headers
+<FilesMatch "\.(env|json|log|sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
